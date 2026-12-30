@@ -23,7 +23,9 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '10'))
         disableConcurrentBuilds()
     }
-
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
     environment {
         SONAR_SERVER     = 'SonarQube'
         SONAR_PROJECT    = 'DevOps-AppGestionDesProjets'
