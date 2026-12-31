@@ -52,8 +52,10 @@ pipeline {
         stage('Build Maven') {
             steps {
                 dir('backend') {
-                    sh 'mvn -B clean package -DskipTests'
-                }
+ 
+                   sh 'mvn -B clean package -DskipTests'
+archiveArtifacts artifacts: 'target/backend-*.jar', fingerprint: true
+                 }
             }
         }
 
